@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fridge Service Center | Professional Refrigerator Repair</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1e293b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    :root {
+      --primary: #0f3b5c;
+      --primary-dark: #082c44;
+      --secondary: #f4b942;
+      --accent: #2c7da0;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-decoration: none;
+    }
+
+    /* Hamburger button (hidden on desktop) */
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--primary);
+      transition: 0.2s;
+    }
+
+    .hamburger:hover {
+      color: var(--secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--gray-800);
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section - full left alignment */
+    .hero {
+      background: linear-gradient(102deg, rgba(10, 35, 51, 0.8) 0%, rgba(15, 59, 92, 0.7) 100%), url('https://images.unsplash.com/photo-1584729610700-f6f7c1c8ed71?w=1600&h=700&fit=crop');
+      background-size: cover;
+      background-position: center 35%;
+      padding: 6rem 0 7rem;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      margin-left: 5%;
+      margin-right: auto;
+      text-align: left;
+      padding-right: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.92;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: #0f2c3b;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: #e0a42b;
+      transform: translateY(-2px);
+    }
+
+    /* Sections shared */
+    .section {
+      padding: 5rem 0;
+      background-color: #eeb94eda;
+    }
+
+    .section-title {
+      text-align: left;
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: black;
+    }
+
+    .section-sub {
+      text-align: left;
+      color: black;
+      max-width: 750px;
+      margin-bottom: 0rem;
+      font-size: 1.1rem;
+    }
+
+    /* Brands - continuous slider, minimal padding */
+    .brands-section {
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0.8rem 0;
+    }
+
+    .slider-container {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .logo-slider {
+      display: inline-block;
+      animation: slideLogos 22s linear infinite;
+    }
+
+    .logo-slider img {
+      height: 55px;
+      width: auto;
+      margin: 0 2rem;
+      display: inline-block;
+      vertical-align: middle;
+      filter: grayscale(0%);
+      transition: filter 0.2s;
+    }
+
+    @keyframes slideLogos {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ========== TEAM SECTION - PERFECT RESPONSIVE ========== */
+    .team-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .team-text p {
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: black;
+      margin-bottom: 1.2rem;
+    }
+
+    .team-text .highlight {
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(15, 59, 92, 0.08);
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .team-group-img {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .team-group-img img {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      border-radius: 36px;
+      box-shadow: var(--shadow-lg);
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+      display: block;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .team-group-img img:hover {
+      transform: scale(1.01);
+      box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Services grid (original) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .service-card {
+      background: #efeff1;
+      border-radius: 28px;
+      padding: 2rem 1.5rem;
+      text-align: left;
+      border: 1px solid var(--gray-200);
+      transition: all 0.25s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-card i {
+      font-size: 2.8rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      color: var(--gray-600);
+    }
+
+    /* ========== NEW: Side by Side & Double Door Repair Section ========== */
+    .fridge-types-section {
+      background: #ffffff;
+      border-top: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .fridge-types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .fridge-type-card {
+      background: var(--gray-50);
+      border-radius: 32px;
+      padding: 2rem 1.8rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+    }
+    .fridge-type-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--secondary);
+    }
+    .fridge-type-card i {
+      font-size: 3.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      background: rgba(15, 59, 92, 0.1);
+      padding: 1rem;
+      border-radius: 60px;
+    }
+    .fridge-type-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+      color: var(--primary-dark);
+    }
+    .fridge-type-card p {
+      color: var(--gray-600);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+    .feature-list {
+      list-style: none;
+      text-align: left;
+      margin-top: 1rem;
+    }
+    .feature-list li {
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .feature-list li i {
+      font-size: 1rem;
+      background: none;
+      padding: 0;
+      color: var(--secondary);
+      margin-bottom: 0;
+    }
+    .badge-repair {
+      display: inline-block;
+      background: var(--secondary);
+      color: #0f2c3b;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      margin-top: 1rem;
+    }
+
+    /* Testimonials */
+    .testimonial {
+      background: var(--gray-50);
+    }
+
+    .testi-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: flex-start;
+    }
+
+    .testi-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      max-width: 380px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .testi-card i.fa-quote-left {
+      color: var(--secondary);
+      font-size: 1.8rem;
+      opacity: 0.6;
+      margin-bottom: 1rem;
+    }
+
+    .rating {
+      color: var(--secondary);
+      margin: 0.5rem 0;
+    }
+
+    /* Contact CTA */
+    .contact-cta {
+      background: linear-gradient(110deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: white;
+      border-radius: 48px;
+      padding: 3rem 2rem;
+      text-align: left;
+    }
+
+    .contact-cta h2 {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-cta .btn-primary {
+      margin-top: 1rem;
+      background: white;
+      color: var(--primary);
+      box-shadow: none;
+    }
+
+    .contact-cta .btn-primary:hover {
+      background: var(--secondary);
+      color: #0a2d44;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 3rem 0 2rem;
+      margin-top: 2rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      color: #94a3b8;
+      text-decoration: none;
+      line-height: 1.8;
+    }
+
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #1e293b;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+    }
+
+    /* Floating Call Button with subtle zoom pulse animation */
+    .floating-call-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #9978f5;
+      color: #0f2c3b;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: all 0.25s ease;
+      z-index: 1000;
+      text-decoration: none;
+      font-weight: 600;
+      backdrop-filter: blur(1px);
+      border: none;
+      cursor: pointer;
+      animation: softPulse 1.5s ease-in-out infinite;
+    }
+
+    .floating-call-btn i {
+      font-size: 45px;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+    }
+
+    .floating-call-btn:hover {
+      transform: scale(1.08);
+      background: #8872d8;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+      animation: none;
+    }
+
+    @keyframes softPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    /* ========== RESPONSIVE + HAMBURGER MENU ========== */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 80%;
+        height: calc(100vh - 70px);
+        background: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 2rem;
+        padding: 2rem 1rem;
+        transition: left 0.3s ease;
+        box-shadow: 2px 0 12px rgba(0, 0, 0, 0.1);
+        z-index: 99;
+        border-radius: 0 20px 20px 0;
+      }
+
+      .nav-links.active {
+        left: 0;
+      }
+
+      .nav-links li {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-links a {
+        display: block;
+        font-size: 1.2rem;
+        padding: 0.75rem;
+      }
+
+      .hero-content {
+        margin-left: 24px;
+        margin-right: 24px;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .team-showcase {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .team-group-img {
+        justify-content: center;
+      }
+
+      .team-group-img img {
+        max-width: 100%;
+        margin: 0 auto;
+        aspect-ratio: 4 / 3;
+      }
+
+      .team-text {
+        text-align: left;
+      }
+
+      .team-text .highlight {
+        display: inline-block;
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .fridge-type-card h3 {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content {
+        margin-left: 16px;
+        margin-right: 16px;
+      }
+
+      .logo-slider img {
+        height: 40px;
+        margin: 0 1rem;
+      }
+
+      .btn-primary {
+        padding: 0.7rem 1.5rem;
+      }
+
+      .team-showcase {
+        gap: 1.8rem;
+      }
+      
+      .team-text p {
+        font-size: 1rem;
+      }
+
+      .floating-call-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 56px;
+        height: 56px;
+      }
+      .floating-call-btn i {
+        font-size: 42px;
+      }
+    }
+
+    /* Small tablet landscape adjustments */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .team-showcase {
+        gap: 2rem;
+      }
+      .team-group-img img {
+        max-width: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar with hamburger -->
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo">Fridge Service Center</div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#specialty">Specialty Repair</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Precision Cooling<br>Repair & Restoration</h1>
+    <p>Same-day professional fridge service, diagnostics, and maintenance. Trusted by 10,000+ homes & businesses.</p>
+    <a href="tel:+18887632934" class="btn-primary">Call Now →</a>
+  </div>
+</section>
+
+<!-- BRANDS SECTION: continuous sliding ticker -->
+<section class="brands-section">
+  <div class="container" style="padding: 0;">
+    <div class="slider-container">
+      <div class="logo-slider">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVxPQI1eRuEgd8kqJI9h_qsuLBNOSqSaNbxA&s" alt="LG">
+        <img src="https://images.samsung.com/is/image/samsung/assets/in/about-us/brand/logo/mo/360_197_1.png?$720_N_PNG$" alt="SAMSUNG">
+        <img src="https://images.sw.cdn.siemens.com/siemens-disw-assets/public/5rqFAkMzTOFUbuGjpUCpq5/en-US/siemens-logo-petrol-white-placeholder-tc-1200x600.jpg?auto=format,compress&fit=crop&crop=faces,edges&w=1200&h=600&q=60" alt="SIEMENS">
+        <img src="https://logowik.com/content/uploads/images/hitachi7389.jpg" alt="HITACHI">
+        <img src="https://1000logos.net/wp-content/uploads/2018/02/Haier-logo.jpg" alt="HAIER">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1epEOwWwRJPYLsyoD0jwz-C9tPFddfzS0MA&s" alt="BOSCH">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVxPQI1eRuEgd8kqJI9h_qsuLBNOSqSaNbxA&s" alt="LG">
+        <img src="https://images.samsung.com/is/image/samsung/assets/in/about-us/brand/logo/mo/360_197_1.png?$720_N_PNG$" alt="SAMSUNG">
+        <img src="https://images.sw.cdn.siemens.com/siemens-disw-assets/public/5rqFAkMzTOFUbuGjpUCpq5/en-US/siemens-logo-petrol-white-placeholder-tc-1200x600.jpg?auto=format,compress&fit=crop&crop=faces,edges&w=1200&h=600&q=60" alt="SIEMENS">
+        <img src="https://logowik.com/content/uploads/images/hitachi7389.jpg" alt="HITACHI">
+        <img src="https://1000logos.net/wp-content/uploads/2018/02/Haier-logo.jpg" alt="HAIER">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1epEOwWwRJPYLsyoD0jwz-C9tPFddfzS0MA&s" alt="BOSCH">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM SECTION -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-title">Meet Our Experts</div>
+    <div class="section-sub">Dedicated, certified & always ready to bring back your cooling comfort.</div>
+    <div class="team-showcase">
+      <div class="team-text">
+        <p>With over 45+ years of combined experience, our technical team consists of factory-trained specialists who handle every refrigerator brand — from LG and Samsung to Siemens, Bosch, Haier, and Hitachi. Each technician undergoes rigorous monthly certification updates on the latest inverter technology, smart diagnostics, and eco-friendly refrigerant handling.</p>
+        <p class="highlight">⭐ 4.9/5 from 2,450+ reviews • 24/7 on-call rotation • Fully insured & bonded</p>
+      </div>
+      <div class="team-group-img">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/049/673/092/small/male-worker-repairing-refrigerator-with-screwdriver-in-house-photo.jpg" alt="Expert fridge repair team at work - certified technicians">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES SECTION (original) -->
+<section class="section" id="services" style="background-color: #fefcf8;">
+  <div class="container">
+    <div class="section-title">Precision Fridge Services</div>
+    <div class="section-sub">From emergency fixes to preventive maintenance — we cover every angle</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <i class="fas fa-stethoscope"></i>
+        <h3>Diagnostic & Analysis</h3>
+        <p>Advanced thermal imaging & error code reading. Accurate fault detection.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-compress-alt"></i>
+        <h3>Compressor & Sealed System</h3>
+        <p>Full compressor replacement, gas refill, and leak repair for all brands.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-wind"></i>
+        <h3>Defrost / Ice Maker Repair</h3>
+        <p>Defrost timers, heaters, and ice maker assemblies — rapid restore.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-temperature-low"></i>
+        <h3>Thermostat & PCB Fix</h3>
+        <p>Motherboard / control board repair & smart fridge software updates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NEW SECTION: SIDE BY SIDE & DOUBLE DOOR FRIDGE REPAIR ONLY ========== -->
+<section class="fridge-types-section section" id="specialty">
+  <div class="container">
+    <div class="section-title">Specialized Repair: Side‑by‑Side & Double Door Fridges</div>
+    <div class="section-sub">Precision care for large‑capacity, modern refrigerators – get them cooling like new again.</div>
+    <div class="fridge-types-grid">
+      <!-- Side-by-Side Card -->
+      <div class="fridge-type-card">
+        <i class="fas fa-arrows-alt-h"></i>
+        <h3>Side‑by‑Side</h3>
+        <p>Expert repair for split-door models with ice/water dispensers, dual evaporators, and complex digital controls.</p>
+        <ul class="feature-list">
+          <li><i class="fas fa-check-circle"></i> Ice maker & auger motor repair</li>
+          <li><i class="fas fa-check-circle"></i> Dispenser flap & water line fix</li>
+          <li><i class="fas fa-check-circle"></i> Damper & temperature balancing</li>
+          <li><i class="fas fa-check-circle"></i> Main control board calibration</li>
+        </ul>
+        <span class="badge-repair">Same‑day side‑by‑side service</span>
+      </div>
+      <!-- Double Door (French Door / Traditional Double Door) Card -->
+      <div class="fridge-type-card">
+        <i class="fas fa-door-open"></i>
+        <h3>Double Door</h3>
+        <p>Full diagnostic & repair for French door and traditional double‑door refrigerators – bottom freezer or top freezer.</p>
+        <ul class="feature-list">
+          <li><i class="fas fa-check-circle"></i> Drawer slide & hinge alignment</li>
+          <li><i class="fas fa-check-circle"></i> Dual cooling system repair</li>
+          <li><i class="fas fa-check-circle"></i> Door gasket & seal replacement</li>
+          <li><i class="fas fa-check-circle"></i> LED display & smart features</li>
+        </ul>
+        <span class="badge-repair">Authorized double‑door specialists</span>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 2.5rem;">
+      <a href="tel:+18887632934" class="btn-primary" style="background: var(--primary); color: white;">Call for Side‑by‑Side / Double Door Quote →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL SECTION -->
+<section class="testimonial section">
+  <div class="container">
+    <div class="section-title">What Our Clients Say</div>
+    <div class="section-sub">Corporate & residential clients trust our 5-star fridge care</div>
+    <div class="testi-flex">
+      <div class="testi-card">
+        <i class="fas fa-quote-left"></i>
+        <div class="rating">★★★★★</div>
+        <p>"Fast same-day service, diagnosed my LG fridge’s intermittent cooling in 20 mins. Transparent pricing. Highly professional!"</p>
+        <h4>— Priya Mehta</h4>
+      </div>
+      <div class="testi-card">
+        <i class="fas fa-quote-left"></i>
+        <div class="rating">★★★★★</div>
+        <p>"Our Siemens built-in fridge broke down before a corporate event. EliteFridge team fixed it within 3 hours. Life savers."</p>
+        <h4>— Ryan Patel, Facility Manager</h4>
+      </div>
+      <div class="testi-card">
+        <i class="fas fa-quote-left"></i>
+        <div class="rating">★★★★★</div>
+        <p>"Very thorough, the technician explained everything, reasonable cost, and 6-month warranty on repair. Bosch specialists top notch."</p>
+        <h4>— Linda Wagner</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT & CTA -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-cta">
+      <h2>24/7 Emergency & Corporate Support</h2>
+      <p>Get a free estimate from our refrigerator specialists. Same-day visits available across metro areas.</p>
+      <a href="#" class="btn-primary" style="background: white; color: #0f3b5c;">Call us: +1 (888) 763-2934</a>
+      <p style="margin-top: 1rem; font-size: 0.9rem;">✉️ service@fridgeelite.com | 24h response guarantee</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Fridge Service Center</h4>
+        <p>Corporate office: 4500 Innovation Way, Tech Valley, ST 90210</p>
+        <p>ISO 9001:2024 Certified | Fully Insured</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <p><a href="#">Warranty Policy</a></p>
+        <p><a href="#">Brands We Service</a></p>
+        <p><a href="#">Schedule Pickup & Delivery</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <p><i class="fab fa-linkedin"></i> LinkedIn | <i class="fab fa-instagram"></i> Instagram</p>
+        <p>⭐⭐⭐⭐⭐ 4.9/5 (2,450+ reviews)</p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2025 Fridge Service Center — Professional Refrigerator Service. All trademarks belong to respective owners.
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Call Button -->
+<a href="tel:+18887632934" class="floating-call-btn" aria-label="Call Fridge Service Center">
+  <i class="fas fa-phone-alt"></i>
+</a>
+
+<!-- Smooth scroll & Hamburger functionality -->
+<script>
+  // Hamburger menu toggle
+  const hamburger = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = hamburger.querySelector('i');
+      if (navLinks.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        const icon = hamburger.querySelector('i');
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      });
+    });
+  }
+
+  // Smooth scroll for anchor links (including new specialty section)
+  document.querySelectorAll('.nav-links a[href^="#"], .btn-primary[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId && targetId !== "#" && (targetId === "#services" || targetId === "#team" || targetId === "#contact" || targetId === "#specialty")) {
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (navLinks.classList.contains('active')) {
+            navLinks.classList.remove('active');
+            const icon = hamburger.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        }
+      }
+    });
+  });
+
+  // Booking button alert (only hero/cta interactions)
+  const bookBtns = document.querySelectorAll('.btn-primary:not(.contact-cta .btn-primary)');
+  bookBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      if (btn.closest('.hero') || btn.closest('.contact-cta') || btn.closest('#specialty')) {
+        e.preventDefault();
+        alert("📞 Connect with our dispatch team: 1-888-763-2934 | Request callback instantly.");
+      }
+    });
+  });
+</script>
+</body>
+</html>
